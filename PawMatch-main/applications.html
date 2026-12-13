@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawMatch | Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="applications">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main">
+<div class="header">
+  <div><h1>Adoption Applications</h1><p>Review and manage adoption requests.</p></div>
+  <div class="profile" id="adminName">Administrator</div>
+</div>
+<div class="stats">
+  <div class="card"><h3>Total Applications</h3><h2 id="statTotal">–</h2></div>
+  <div class="card"><h3>Pending</h3><h2 id="statPending">–</h2></div>
+  <div class="card"><h3>Under Review</h3><h2 id="statReview">–</h2></div>
+  <div class="card"><h3>Approved</h3><h2 id="statApproved">–</h2></div>
+  <div class="card"><h3>Rejected</h3><h2 id="statRejected">–</h2></div>
+</div>
+<div class="controls">
+  <input type="search" class="search-box" id="appSearch" placeholder="Search applicant, email, reference or pet…" aria-label="Search applications">
+  <div class="filters">
+    <button class="filter active" data-status="All">All</button>
+    <button class="filter" data-status="Received">Pending</button>
+    <button class="filter" data-status="Under Review">Under Review</button>
+    <button class="filter" data-status="Approved">Approved</button>
+    <button class="filter" data-status="Rejected">Rejected</button>
+  </div>
+</div>
+<div class="table-wrapper"><div class="table-scroll"><table>
+  <thead><tr><th>Application ID</th><th>Applicant Name</th><th>Pet Name</th><th>Date Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody id="appRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+</table></div></div>
+
+<div class="modal" id="appModal"><div class="modal-content">
+  <h2>Application <span id="appRef"></span></h2>
+  <div id="appModalBody"></div>
+  <div class="modal-actions" id="appModalActions"></div>
+</div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js" defer></script>
+</body>
+</html>

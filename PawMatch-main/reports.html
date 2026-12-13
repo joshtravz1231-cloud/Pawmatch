@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawMatch | Reports</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-page="reports">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main">
+<div class="header">
+  <div><h1>Reports &amp; Analytics</h1><p>Monitor adoption activities and shelter performance.</p></div>
+  <button class="primary-btn" id="exportBtn">Export Applications (CSV)</button>
+</div>
+<div class="stats">
+  <div class="card"><h3>Total Applications</h3><h2 id="rTotal">–</h2></div>
+  <div class="card"><h3>Approved</h3><h2 id="rApproved">–</h2></div>
+  <div class="card"><h3>Rejected</h3><h2 id="rRejected">–</h2></div>
+  <div class="card"><h3>Pending</h3><h2 id="rPending">–</h2></div>
+  <div class="card"><h3>Under Review</h3><h2 id="rReview">–</h2></div>
+  <div class="card"><h3>Adopted Pets</h3><h2 id="rAdopted">–</h2></div>
+  <div class="card"><h3>Available Pets</h3><h2 id="rAvailable">–</h2></div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card"><h2>Monthly Applications</h2><canvas id="adoptionChart"></canvas></div>
+  <div class="chart-card"><h2>Application Status</h2><canvas id="statusChart"></canvas></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js" defer></script>
+</body>
+</html>

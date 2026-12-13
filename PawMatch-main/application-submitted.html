@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <meta name="description" content="Your PawMatch adoption application has been submitted." />
+    <title>Application received — PawMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="application-confirmation-page">
+    <header class="site-header confirmation-header">
+      <a class="brand" href="index.html#home" aria-label="PawMatch home"><span class="brand-icon" aria-hidden="true">🐾</span> PawMatch</a>
+      <nav class="main-nav confirmation-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="browse.html">Browse pets</a>
+        <a class="nav-link" href="index.html#about">About us</a>
+        <a class="nav-link" href="index.html?apps=1">My applications</a>
+      </nav>
+      <a class="confirmation-account" href="index.html?auth=login">Log in</a>
+    </header>
+    <main class="confirmation-main" id="confirmationContent" aria-live="polite">
+      <p class="confirmation-loading">Loading your application…</p>
+    </main>
+    <footer class="confirmation-footer"><a href="index.html#home">PawMatch</a><span>A better tomorrow, together.</span><a href="index.html#about">About our shelter</a></footer>
+    <script src="confirmation.js?v=1" defer></script>
+  </body>
+</html>

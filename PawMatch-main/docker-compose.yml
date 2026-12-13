@@ -1,0 +1,31 @@
+services:
+  pawmatch:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PAWMATCH_DB: /data/pawmatch.sqlite
+      PAWMATCH_ADMIN_KEY: ${PAWMATCH_ADMIN_KEY:-}
+      PAWMATCH_BOOTSTRAP_ADMIN_USERNAME: ${PAWMATCH_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      PAWMATCH_BOOTSTRAP_ADMIN_PASSWORD: ${PAWMATCH_BOOTSTRAP_ADMIN_PASSWORD:-}
+      PAWMATCH_COOKIE_SECURE: ${PAWMATCH_COOKIE_SECURE:-false}
+    volumes:
+      - ./index.html:/app/index.html:ro
+      - ./browse.html:/app/browse.html:ro
+      - ./application-submitted.html:/app/application-submitted.html:ro
+      - ./admin-dashboard.html:/app/admin-dashboard.html:ro
+      - ./admit.html:/app/admit.html:ro
+      - ./manage-pets.html:/app/manage-pets.html:ro
+      - ./applications.html:/app/applications.html:ro
+      - ./reports.html:/app/reports.html:ro
+      - ./styles.css:/app/styles.css:ro
+      - ./admin.css:/app/admin.css:ro
+      - ./pages.css:/app/pages.css:ro
+      - ./hero.css:/app/hero.css:ro
+      - ./app.js:/app/app.js:ro
+      - ./browse.js:/app/browse.js:ro
+      - ./confirmation.js:/app/confirmation.js:ro
+      - ./admin.js:/app/admin.js:ro
+      - ./pictures:/app/pictures:ro
+      - ./data:/data
+    restart: unless-stopped

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <meta name="description" content="Meet adoptable pets and take the first step toward a loving home with PawMatch." />
+    <title>PawMatch — A friend is waiting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="hero.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="PawMatch home"><span class="brand-icon" aria-hidden="true">🐾</span> PawMatch</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html#home">Home</a>
+        <a class="nav-link" href="browse.html">Browse pets</a>
+        <a class="nav-link" href="#about">About us</a>
+        <button class="nav-link nav-button" id="myApplications">My applications <span class="application-count" id="applicationCount" hidden>0</span></button>
+      </nav>
+      <div class="header-actions" id="headerActions"><button class="button button-quiet" id="loginButton">Log in</button><button class="button button-primary" id="registerButton">Register</button></div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Your new chapter starts here</span>
+          <h1 id="heroTitle">Find your new<br />best friend.</h1>
+          <p>Meet a pet who needs a home. Find your perfect match, then take the first step toward a lifetime of love.</p>
+          <div class="hero-actions"><a href="#pets" class="button button-primary button-large">Meet the pets <span aria-hidden="true">↗</span></a><a href="#how-it-works" class="button button-outline button-large">How adoption works</a></div>
+          <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>🐶</i><i>🐱</i><i>💚</i></span><span>Good homes. Happy tails.</span></div>
+        </div>
+        <div class="hero-photo"><img class="hero-banner-image" src="pictures/Dog-Parks-Hudson-Valley.jpg" alt="A brown and white dog playing with a ball in a sunny park" /><div class="hero-photo-shade"></div><div class="hero-stamp"><span>Better homes</span><span>happier tails <b>✳</b></span></div><div class="photo-caption"><span class="caption-dot"></span> A fresh start is closer than you think</div></div>
+      </section>
+
+      <section class="section pets-section" id="pets" aria-labelledby="petsTitle">
+        <div class="section-heading"><div><span class="eyebrow">A few lovely faces</span><h2 id="petsTitle">Meet your new best friend</h2><p>Every pet has a story. Maybe you’re part of what comes next.</p></div><a class="text-link" href="browse.html">See all pets <span aria-hidden="true">→</span></a></div>
+        <div class="pet-toolbar" id="allPets"><label class="search-box"><span aria-hidden="true">⌕</span><input id="petSearch" type="search" placeholder="Search by name or breed" aria-label="Search pets by name or breed" /></label><div class="filters" role="group" aria-label="Filter pets"><button class="filter-chip selected" data-filter="All">All friends <span id="allCount">0</span></button><button class="filter-chip" data-filter="Dog">Dogs</button><button class="filter-chip" data-filter="Cat">Cats</button></div><label class="sort-select"><span class="sr-only">Sort pets</span><select id="petSort"><option value="featured">Featured first</option><option value="youngest">Youngest first</option><option value="oldest">Oldest first</option><option value="name">Name A to Z</option></select></label></div>
+        <div class="pet-grid" id="petGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span>🐾</span><h3>No matches just yet</h3><p>Try another name, breed, or filter to meet more friends.</p><button class="button button-outline" id="clearSearch">Clear filters</button></div>
+        <div class="browse-footer"><span id="resultsText">Showing all available friends</span><button class="text-link" id="resetFilters">Reset filters <span aria-hidden="true">↺</span></button></div>
+      </section>
+
+      <section class="steps-section" id="how-it-works"><div class="section section-inner"><div class="section-heading"><div><span class="eyebrow">Simple, thoughtful, and full of heart</span><h2>A new beginning, in four steps</h2><p>We’ll be right here to help you along the way.</p></div><span class="step-decoration" aria-hidden="true">✳</span></div><div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Meet the pets</h3><p>Browse real profiles and find someone who feels like your kind of friend.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon">♡</div><h3>Say hello</h3><p>Tell our shelter team a little about you and the home you can offer.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Get to know each other</h3><p>Our team will review your application and help arrange a friendly meet-up.</p></article><article class="step-card"><span class="step-number">04</span><div class="step-icon">⌂</div><h3>Bring them home</h3><p>When it’s a good fit, we’ll help you make the big day feel easy.</p></article>
+      </div></div></section>
+
+      <section class="bottom-section" id="about"><article class="shelter-card"><div class="shelter-image" role="img" aria-label="A rescued golden dog enjoying a garden"></div><div class="shelter-copy"><span class="eyebrow">A little about us</span><h2>Good people, good pets</h2><p>We’re a neighborhood shelter helping dogs and cats find caring, lasting homes. We take time to get to know every pet so we can help make each match feel right.</p><a href="#how-it-works" class="button button-primary">Our adoption process <span aria-hidden="true">→</span></a></div></article><article class="story-card"><div class="story-top"><div><span class="eyebrow">From our happy homes</span><h2>Love found a way</h2></div><div class="story-controls"><button id="storyPrev" aria-label="Previous story">←</button><button id="storyNext" aria-label="Next story">→</button></div></div><div class="story-content" id="storyContent"></div></article></section>
+    </main>
+
+    <footer class="site-footer"><a class="brand" href="#home"><span class="brand-icon">🐾</span> PawMatch</a><span>Every good story starts with a hello.</span><span>Made with care for pets &amp; people <b>♥</b></span></footer>
+
+    <dialog id="petDialog" class="dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div id="petDialogContent"></div></dialog>
+    <dialog id="applicationDialog" class="dialog application-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div id="applicationContent"></div></dialog>
+    <dialog id="trackingDialog" class="dialog tracking-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div id="trackingContent"></div></dialog>
+    <dialog id="authDialog" class="dialog auth-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div id="authContent"></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=3" defer></script>
+  </body>
+</html>

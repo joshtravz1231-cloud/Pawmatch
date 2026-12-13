@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PawMatch | Manage Pets</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#B7D894;
+--secondary:#D5E8E6;
+--darkgreen:#456B45;
+--cream:#FAF9F4;
+--white:#FFFFFF;
+--dark:#26352C;
+--gray:#788078;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--cream);
+display:flex;
+}
+
+.sidebar{
+width:260px;
+height:100vh;
+background:var(--darkgreen);
+position:fixed;
+left:0;
+top:0;
+padding:25px;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:white;
+margin-bottom:35px;
+}
+
+.sidebar a{
+display:block;
+padding:14px;
+text-decoration:none;
+color:white;
+border-radius:12px;
+margin-bottom:8px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,.15);
+}
+
+.main{
+margin-left:260px;
+width:100%;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.header h1{
+color:var(--dark);
+}
+
+.add-btn{
+background:var(--primary);
+border:none;
+padding:12px 20px;
+border-radius:12px;
+font-weight:600;
+cursor:pointer;
+}
+
+.search-box{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.table-wrapper{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:15px;
+border-bottom:1px solid #eee;
+text-align:left;
+}
+
+th{
+color:var(--gray);
+}
+
+.pet-img{
+width:60px;
+height:60px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.badge{
+padding:7px 14px;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+}
+
+.available{
+background:#D4EDDA;
+color:#155724;
+}
+
+.adopted{
+background:#E2E3E5;
+color:#444;
+}
+
+.action{
+padding:8px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+margin-right:6px;
+}
+
+.view{
+background:#D5E8E6;
+}
+
+.edit{
+background:#FFC107;
+}
+
+.delete{
+background:#DC3545;
+color:white;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.4);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+border-radius:20px;
+width:700px;
+max-width:95%;
+}
+
+.modal-content h2{
+margin-bottom:20px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+.save-btn{
+background:var(--primary);
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+margin-top:10px;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+display:none;
+}
+
+.main{
+margin-left:0;
+}
+
+table{
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+🐾 PawMatch
+</div>
+
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="manage-pets.html">Manage Pets</a>
+<a href="applications.html">Applications</a>
+<a href="reports.html">Reports</a>
+<a href="#">Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>Manage Pets</h1>
+
+<button class="add-btn" onclick="openModal()">
++ Add New Pet
+</button>
+
+</div>
+
+<input
+type="text"
+class="search-box"
+id="search"
+placeholder="Search Pet Name..."
+>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Photo</th>
+<th>Name</th>
+<th>Breed</th>
+<th>Age</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="petTable">
+
+<tr>
+
+<td>
+<img src="pictures/dog1.jpg" class="pet-img">
+</td>
+
+<td>Bella</td>
+
+<td>Golden Retriever</td>
+
+<td>2 Years</td>
+
+<td>
+<span class="badge available">
+Available
+</span>
+</td>
+
+<td>
+
+<button class="action view">
+View
+</button>
+
+<button class="action edit">
+Edit
+</button>
+
+<button class="action delete">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ADD PET MODAL -->
+
+<div class="modal" id="petModal">
+
+<div class="modal-content">
+
+<h2>Add New Pet</h2>
+
+<div class="form-group">
+<input type="text" placeholder="Pet Name">
+</div>
+
+<div class="form-group">
+<select>
+<option>Dog</option>
+<option>Cat</option>
+</select>
+</div>
+
+<div class="form-group">
+<input type="text" placeholder="Breed">
+</div>
+
+<div class="form-group">
+<input type="text" placeholder="Age">
+</div>
+
+<div class="form-group">
+<select>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div class="form-group">
+<select>
+<option>Small</option>
+<option>Medium</option>
+<option>Large</option>
+</select>
+</div>
+
+<div class="form-group">
+<textarea rows="4"
+placeholder="Description"></textarea>
+</div>
+
+<div class="form-group">
+<input type="text"
+placeholder="Personality">
+</div>
+
+<div class="form-group">
+<input type="file">
+</div>
+
+<button class="save-btn">
+Save Pet
+</button>
+
+<button
+class="save-btn"
+onclick="closeModal()"
+style="background:#ddd;">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function openModal(){
+
+document.getElementById(
+"petModal"
+).style.display="flex";
+
+}
+
+function closeModal(){
+
+document.getElementById(
+"petModal"
+).style.display="none";
+
+}
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+let text=this.value.toLowerCase();
+
+document
+.querySelectorAll("#petTable tr")
+.forEach(row=>{
+
+row.style.display=
+row.innerText.toLowerCase()
+.includes(text)
+? ""
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

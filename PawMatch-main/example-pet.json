@@ -1,0 +1,14 @@
+{
+  "name": "Milo",
+  "species": "Dog",
+  "breed": "Terrier mix",
+  "age": 2,
+  "ageLabel": "2 years",
+  "sex": "Male",
+  "size": "Small",
+  "temperament": "Bright & friendly",
+  "tag": "Walk buddy",
+  "image": "https://example.com/milo.jpg",
+  "summary": "A friendly walking companion.",
+  "story": "Milo is ready to meet his new family."
+}

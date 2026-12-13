@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawMatch | Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="dashboard">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main">
+<div class="header">
+  <div><h1>Admin Dashboard</h1><p>Overview of pets and adoption applications.</p></div>
+  <div class="profile" id="adminName">Administrator</div>
+</div>
+<div class="stats">
+  <div class="card"><h3>Total Pets</h3><h2 id="totalPets">–</h2></div>
+  <div class="card"><h3>Available Pets</h3><h2 id="availablePets">–</h2></div>
+  <div class="card"><h3>Adopted Pets</h3><h2 id="adoptedPets">–</h2></div>
+  <div class="card"><h3>Pending Applications</h3><h2 id="pendingApps">–</h2></div>
+  <div class="card"><h3>Approved Applications</h3><h2 id="approvedApps">–</h2></div>
+  <div class="card"><h3>Rejected Applications</h3><h2 id="rejectedApps">–</h2></div>
+</div>
+<div class="table-wrapper">
+  <h2>Recent Applications</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>ID</th><th>Applicant</th><th>Pet</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="recentApps"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+  </table></div>
+</div>
+<div class="activities"><h2>Recent Activities</h2><ul id="activityList"></ul></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js" defer></script>
+</body>
+</html>
